@@ -1,0 +1,14 @@
+{
+  "strike_speed_threshold": 0.27,
+  "strike_acceleration_threshold": 0.3,
+  "strike_cooldown_s": 0.17,
+  "rearm_speed_threshold": 0.05,
+  "rearm_min_lift": 0.015,
+  "velocity_min": 32,
+  "velocity_max": 127,
+  "velocity_min_speed": 0.22,
+  "velocity_max_speed": 0.95,
+  "landmark_smoothing": 0.55,
+  "min_hand_confidence": 0.5,
+  "zone_scale": 1.0
+}

@@ -1,0 +1,50 @@
+{
+  "model_name": "svm",
+  "model_type": "tabular",
+  "model_version": "1.0.0",
+  "created_at": "2026-12-04T14:50:34",
+  "classes": [
+    "crash",
+    "high_tom",
+    "hihat",
+    "low_tom",
+    "no_strike",
+    "ride",
+    "snare"
+  ],
+  "num_train_samples": 3069,
+  "num_val_samples": 1341,
+  "num_test_samples": 570,
+  "val_accuracy": 0.900075,
+  "hyperparameters": {
+    "C": 2.0,
+    "kernel": "rbf",
+    "probability": true,
+    "class_weight": "balanced",
+    "random_state": 42
+  },
+  "split_sessions": {
+    "group_by": [
+      "session_id"
+    ],
+    "train": [
+      "session_20261201_150147_236f5e",
+      "session_20261201_150336_c974a6",
+      "session_20261204_134910_7bc651",
+      "session_20261204_135758_8776e7",
+      "session_20261204_135936_e4c7ac",
+      "session_20261204_142639_a8b61c",
+      "session_20261204_143550_c43ca8",
+      "session_20261204_144510_62c55d"
+    ],
+    "val": [
+      "session_20261204_141044_a5aca9",
+      "session_20261204_143126_9c48dd"
+    ],
+    "test": [
+      "session_20261201_145551_8ce3d3",
+      "session_20261204_142214_0c5e24"
+    ]
+  },
+  "feature_importances": null
+}

@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+ENV/
+
+# Testing & tooling
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Downloaded model weights & local recordings
+models/*.task
+models/*.tflite
+data/recordings/*
+!data/recordings/.gitkeep
+!data/recordings/sample_gesture_events.jsonl
+!models/.gitkeep

@@ -1,0 +1,26 @@
+{
+  "name": "Electronic Drum Kit",
+  "builtin": true,
+  "parameters": {
+    "masterVolume": 0.90,
+    "kickVolume": 1.20,
+    "snareVolume": 1.05,
+    "hihatVolume": 1.00,
+    "tomVolume": 0.95,
+    "crashVolume": 0.85,
+    "rideVolume": 0.85,
+    "velocitySensitivity": 0.85,
+    "midiInputEnabled": true,
+    "gestureInputEnabled": true,
+    "audioOutputEnabled": true
+  },
+  "midi_mapping": {
+    "kick": 36,
+    "snare": 38,
+    "hihat": 42,
+    "crash": 49,
+    "high_tom": 50,
+    "ride": 51,
+    "floor_tom": 43
+  }
+}

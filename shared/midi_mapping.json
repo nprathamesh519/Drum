@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "instruments": [
+    {
+      "id": "kick",
+      "name": "Kick",
+      "midi_note": 36,
+      "sample_file": "kick.wav",
+      "aliases": []
+    },
+    {
+      "id": "snare",
+      "name": "Snare",
+      "midi_note": 38,
+      "sample_file": "snare.wav",
+      "aliases": []
+    },
+    {
+      "id": "hihat",
+      "name": "Closed Hi-Hat",
+      "midi_note": 42,
+      "sample_file": "hihat.wav",
+      "aliases": []
+    },
+    {
+      "id": "crash",
+      "name": "Crash",
+      "midi_note": 49,
+      "sample_file": "crash.wav",
+      "aliases": []
+    },
+    {
+      "id": "high_tom",
+      "name": "High Tom",
+      "midi_note": 50,
+      "sample_file": "high_tom.wav",
+      "aliases": [48]
+    },
+    {
+      "id": "ride",
+      "name": "Ride",
+      "midi_note": 51,
+      "sample_file": "ride.wav",
+      "aliases": []
+    },
+    {
+      "id": "floor_tom",
+      "name": "Floor Tom",
+      "midi_note": 43,
+      "sample_file": "floor_tom.wav",
+      "aliases": [45]
+    }
+  ]
+}

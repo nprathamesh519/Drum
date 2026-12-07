@@ -1,0 +1,50 @@
+{
+  "total_records": 10684,
+  "valid_records": 10627,
+  "invalid_records": 0,
+  "duplicate_records": 57,
+  "missing_value_records": 0,
+  "invalid_landmark_records": 0,
+  "num_sessions": 12,
+  "num_sequences": 80,
+  "frame_counts_by_class": {
+    "snare": 984,
+    "hihat": 1057,
+    "high_tom": 1201,
+    "low_tom": 863,
+    "crash": 2253,
+    "ride": 1147,
+    "no_strike": 3122,
+    "kick": 0
+  },
+  "sequence_counts_by_class": {
+    "snare": 12,
+    "hihat": 15,
+    "high_tom": 10,
+    "low_tom": 10,
+    "crash": 9,
+    "ride": 10,
+    "no_strike": 14,
+    "kick": 0
+  },
+  "imbalanced_classes": [
+    "kick"
+  ],
+  "insufficient_classes": [
+    "snare",
+    "hihat",
+    "high_tom",
+    "low_tom",
+    "crash",
+    "ride",
+    "no_strike",
+    "kick"
+  ],
+  "is_balanced": false,
+  "is_sufficient_for_reliable_model": false,
+  "warnings": [
+    "Insufficient gesture sequences (< 100) for classes: ['snare', 'hihat', 'high_tom', 'low_tom', 'crash', 'ride', 'no_strike', 'kick']. Do not treat resulting metrics as production accuracy.",
+    "Class imbalance detected (ratio > 2.0x) for: ['kick'].",
+    "Removed 57 duplicate record(s)."
+  ]
+}

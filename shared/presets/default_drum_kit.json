@@ -1,0 +1,26 @@
+{
+  "name": "Default Drum Kit",
+  "builtin": true,
+  "parameters": {
+    "masterVolume": 0.85,
+    "kickVolume": 1.0,
+    "snareVolume": 1.0,
+    "hihatVolume": 0.95,
+    "tomVolume": 1.0,
+    "crashVolume": 0.90,
+    "rideVolume": 0.90,
+    "velocitySensitivity": 1.0,
+    "midiInputEnabled": true,
+    "gestureInputEnabled": true,
+    "audioOutputEnabled": true
+  },
+  "midi_mapping": {
+    "kick": 36,
+    "snare": 38,
+    "hihat": 42,
+    "crash": 49,
+    "high_tom": 50,
+    "ride": 51,
+    "floor_tom": 43
+  }
+}

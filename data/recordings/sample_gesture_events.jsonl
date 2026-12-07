@@ -1,0 +1,4 @@
+{"event_id": "event_001","timestamp": 0.05,"hand": "Left","gesture_type": "downward_strike","instrument": "Crash Cymbal","zone_id": "crash_cymbal","midi_note": 49,"velocity": 127,"movement_speed": 2.4,"confidence": 0.93}
+{"event_id": "event_002","timestamp": 0.1,"hand": "Right","gesture_type": "downward_strike","instrument": "Snare","zone_id": "snare","midi_note": 38,"velocity": 127,"movement_speed": 3.0,"confidence": 0.96}
+{"event_id": "event_003","timestamp": 0.45,"hand": "Right","gesture_type": "downward_strike","instrument": "High Tom","zone_id": "high_tom","midi_note": 48,"velocity": 122,"movement_speed": 2.2,"confidence": 0.96}
+{"event_id": "event_004","timestamp": 0.45,"hand": "Left","gesture_type": "downward_strike","instrument": "Crash Cymbal","zone_id": "crash_cymbal","midi_note": 49,"velocity": 122,"movement_speed": 2.2,"confidence": 0.94}

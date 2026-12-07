@@ -1,0 +1,139 @@
+{
+  "selected_model": "random_forest",
+  "model_dir": "C:\\Users\\prath\\OneDrive\\Desktop\\Drum Project\\ml\\models\\random_forest",
+  "selected_at": "2026-12-04T17:43:52",
+  "selection_reason": "Highest macro F1 penalized for false positive drum hits and latency.",
+  "evaluation_metrics": {
+    "model_name": "random_forest",
+    "model_type": "tabular",
+    "accuracy": 0.9614,
+    "precision_macro": 0.9573,
+    "recall_macro": 0.9671,
+    "f1_macro": 0.9607,
+    "f1_weighted": 0.9624,
+    "false_positive_rate": 0.0068,
+    "false_negative_rate": 0.0329,
+    "no_strike_fpr": 0.0701,
+    "avg_inference_ms": 9.2109,
+    "model_size_kb": 2223.62,
+    "classes": [
+      "crash",
+      "high_tom",
+      "hihat",
+      "low_tom",
+      "no_strike",
+      "ride",
+      "snare"
+    ],
+    "confusion_matrix": [
+      [
+        86,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0
+      ],
+      [
+        0,
+        70,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        37,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        60,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        11,
+        0,
+        146,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        84,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        65
+      ]
+    ],
+    "per_class": {
+      "crash": {
+        "precision": 1.0,
+        "recall": 0.9348,
+        "f1": 0.9663,
+        "support": 92
+      },
+      "high_tom": {
+        "precision": 1.0,
+        "recall": 0.9859,
+        "f1": 0.9929,
+        "support": 71
+      },
+      "hihat": {
+        "precision": 0.7708,
+        "recall": 0.9487,
+        "f1": 0.8506,
+        "support": 39
+      },
+      "low_tom": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 60
+      },
+      "no_strike": {
+        "precision": 0.9299,
+        "recall": 0.9299,
+        "f1": 0.9299,
+        "support": 157
+      },
+      "ride": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 84
+      },
+      "snare": {
+        "precision": 1.0,
+        "recall": 0.9701,
+        "f1": 0.9848,
+        "support": 67
+      }
+    },
+    "num_test_samples": 570
+  }
+}

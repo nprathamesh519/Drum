@@ -1,0 +1,13 @@
+              precision    recall  f1-score   support
+
+       crash       1.00      1.00      1.00        92
+    high_tom       1.00      0.89      0.94        71
+       hihat       0.65      0.95      0.77        39
+     low_tom       0.97      1.00      0.98        60
+   no_strike       0.93      0.89      0.91       157
+        ride       1.00      0.99      0.99        84
+       snare       0.98      0.94      0.96        67
+
+    accuracy                           0.94       570
+   macro avg       0.93      0.95      0.94       570
+weighted avg       0.95      0.94      0.94       570

@@ -1,0 +1,88 @@
+{
+  "model_name": "random_forest",
+  "model_type": "tabular",
+  "model_version": "1.0.0",
+  "created_at": "2026-12-04T17:43:51",
+  "classes": [
+    "crash",
+    "high_tom",
+    "hihat",
+    "low_tom",
+    "no_strike",
+    "ride",
+    "snare"
+  ],
+  "num_train_samples": 3069,
+  "num_val_samples": 1341,
+  "num_test_samples": 570,
+  "val_accuracy": 0.912752,
+  "hyperparameters": {
+    "n_estimators": 80,
+    "max_depth": null,
+    "class_weight": "balanced",
+    "random_state": 42
+  },
+  "split_sessions": {
+    "group_by": [
+      "session_id"
+    ],
+    "train": [
+      "session_20261201_150147_236f5e",
+      "session_20261201_150336_c974a6",
+      "session_20261204_134910_7bc651",
+      "session_20261204_135758_8776e7",
+      "session_20261204_135936_e4c7ac",
+      "session_20261204_142639_a8b61c",
+      "session_20261204_143550_c43ca8",
+      "session_20261204_144510_62c55d"
+    ],
+    "val": [
+      "session_20261204_141044_a5aca9",
+      "session_20261204_143126_9c48dd"
+    ],
+    "test": [
+      "session_20261201_145551_8ce3d3",
+      "session_20261204_142214_0c5e24"
+    ]
+  },
+  "feature_importances": {
+    "mean_wrist_x": 0.102806,
+    "mean_index_x": 0.091842,
+    "mean_x": 0.081645,
+    "end_x": 0.077653,
+    "start_x": 0.070638,
+    "mean_index_y": 0.06972,
+    "mean_wrist_y": 0.055495,
+    "mean_y": 0.052537,
+    "mean_rel_index_x": 0.032173,
+    "total_distance_travelled": 0.027863,
+    "end_y": 0.026934,
+    "start_y": 0.026716,
+    "duration_s": 0.023072,
+    "trajectory_straightness": 0.020368,
+    "max_downward_accel": 0.02016,
+    "mean_rel_middle_x": 0.019488,
+    "hand_is_right": 0.016258,
+    "mean_palm_aspect": 0.015801,
+    "mean_speed": 0.015356,
+    "mean_wrist_to_thumb_dist": 0.013942,
+    "mean_wrist_to_middle_dist": 0.012948,
+    "mean_rel_middle_y": 0.012767,
+    "max_speed": 0.01256,
+    "mean_wrist_to_pinky_dist": 0.012246,
+    "mean_acceleration": 0.011854,
+    "mean_rel_index_y": 0.011145,
+    "max_acceleration": 0.011118,
+    "max_vy": 0.009945,
+    "mean_wrist_to_ring_dist": 0.009403,
+    "min_vy": 0.008954,
+    "mean_wrist_to_index_dist": 0.008155,
+    "net_dx": 0.003894,
+    "final_speed": 0.003394,
+    "net_distance": 0.003191,
+    "net_dy": 0.002345,
+    "downward_ratio": 0.002309,
+    "strike_dir_sin": 0.001873,
+    "strike_dir_cos": 0.001433
+  }
+}
