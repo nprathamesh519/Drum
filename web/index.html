@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GestureDrum Vision - Virtual Electronic Drum Studio</title>
+    <link rel="stylesheet" href="./css/studio.css" />
+  </head>
+  <body>
+    <div class="studio-shell">
+      <!-- Top Navigation Bar -->
+      <header class="top-nav">
+        <div class="brand">
+          <svg class="brand-logo" viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="20" cy="20" r="17" fill="#1E2747" stroke="#7C5CFF" stroke-width="2.5" />
+            <circle cx="20" cy="20" r="10.5" fill="none" stroke="#00D2FF" stroke-width="2" />
+            <circle cx="20" cy="20" r="4.5" fill="#2EE59D" />
+          </svg>
+          <div>
+            <div class="brand-title">GestureDrum Vision</div>
+            <div class="brand-sub">Browser Virtual Electronic Drum Studio</div>
+          </div>
+        </div>
+
+        <div class="status-pills">
+          <div class="status-pill">
+            <span id="overallLed" class="led yellow"></span>
+            <span id="overallStatus">Starting Studio...</span>
+          </div>
+          <div class="status-pill">
+            <span id="cameraLed" class="led yellow"></span>
+            <span id="cameraStatus">Camera: Initializing...</span>
+          </div>
+          <div class="status-pill">
+            <span id="audioLed" class="led yellow"></span>
+            <span id="audioStatus">Audio: Loading WAVs...</span>
+          </div>
+        </div>
+
+        <div class="nav-actions">
+          <button id="editPadsBtn" class="btn" type="button">🎛 Edit Pads</button>
+          <button id="settingsBtn" class="btn" type="button">⚙ Settings</button>
+          <button id="helpBtn" class="btn btn-primary" type="button">? Help</button>
+        </div>
+      </header>
+
+      <!-- Main Studio Workspace -->
+      <main class="workspace">
+        <section class="stage-col">
+          <div class="stage-card">
+            <!-- Collapsible Drag-to-Move Pad Layout Toolbar -->
+            <div id="layoutToolbar" class="layout-toolbar hidden">
+              <span id="layoutHint" class="layout-hint">
+                Drag any pad to move • Drop onto another pad to swap
+              </span>
+              <div class="layout-btn-group">
+                <button id="presetRightBtn" class="btn btn-sm" type="button">Right-Handed</button>
+                <button id="presetLeftBtn" class="btn btn-sm" type="button">Left-Handed</button>
+                <button id="presetCustomBtn" class="btn btn-sm" type="button">Custom</button>
+                <button id="flipLayoutBtn" class="btn btn-sm" type="button">Flip L↔R</button>
+                <button id="saveLayoutBtn" class="btn btn-sm btn-mint" type="button">Save Layout</button>
+                <button id="exportJsonBtn" class="btn btn-sm" type="button">Export JSON</button>
+                <button id="doneLayoutBtn" class="btn btn-sm btn-purple" type="button">Done</button>
+              </div>
+            </div>
+
+            <div class="canvas-wrap">
+              <video id="webcamVideo" playsinline muted></video>
+              <canvas id="stageCanvas" width="1280" height="720"></canvas>
+              <div id="stageBanner" class="stage-banner">
+                <span id="stageBannerText">Click "Start Playing" or show 1 or 2 hands to play.</span>
+                <button id="retryCameraBtn" class="btn btn-sm btn-gold hidden" type="button">
+                  Connect Camera
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Virtual Electronic Drum Kit Strip -->
+          <div class="kit-strip-card">
+            <div class="kit-strip-hdr">
+              <span class="section-label">Virtual Electronic Drum Kit</span>
+              <span class="muted-hint">Glows on hand strike • Click or tap any pad to play</span>
+            </div>
+            <div id="kitPadsGrid" class="kit-pads-grid"></div>
+          </div>
+        </section>
+
+        <!-- Right Panel: Live Gesture Feedback -->
+        <aside class="feedback-panel">
+          <div class="section-label">Live Gesture Feedback</div>
+
+          <div class="fb-card">
+            <div class="card-title">DETECTED HANDS</div>
+            <div class="hand-badges">
+              <div id="leftHandBadge" class="hand-badge">● LEFT HAND</div>
+              <div id="rightHandBadge" class="hand-badge">● RIGHT HAND</div>
+            </div>
+          </div>
+
+          <div class="fb-card hero">
+            <div class="card-title">
+              <span>CURRENT GESTURE</span>
+              <span id="activityBadge" style="color: var(--text-muted)">○ IDLE</span>
+            </div>
+            <div id="fbHandText" class="hero-hand">Gesture detected: Waiting</div>
+            <div id="fbActionText" class="hero-action">Action: Ready to play</div>
+            <div id="fbStatusText" class="hero-status">Position hands in front of camera.</div>
+          </div>
+
+          <div class="fb-card">
+            <div class="metric-row">
+              <span>Triggered Drum</span>
+              <span id="fbTriggered" class="metric-val" style="color: var(--accent-gold)">-</span>
+            </div>
+            <div class="metric-row">
+              <span>Last Instrument</span>
+              <span id="fbLast" class="metric-val">-</span>
+            </div>
+            <div class="metric-row">
+              <span>Tracking Confidence</span>
+              <span id="fbConf" class="metric-val" style="color: var(--accent-cyan)">-</span>
+            </div>
+            <div class="meter-track"><div id="confMeter" class="meter-fill"></div></div>
+            <div class="metric-row">
+              <span>Hit Power (Velocity)</span>
+              <span id="fbVel" class="metric-val" style="color: var(--accent-mint)">-</span>
+            </div>
+            <div class="meter-track"><div id="velMeter" class="meter-fill mint"></div></div>
+          </div>
+
+          <div class="fb-card recent-card">
+            <div class="card-title">
+              <span>RECENT ACTIVITY</span>
+              <span style="color: var(--accent-mint)">MediaPipe AI</span>
+            </div>
+            <ul id="recentList" class="recent-list">
+              <li>No hits yet — strike down over any pad.</li>
+            </ul>
+          </div>
+        </aside>
+      </main>
+
+      <!-- Bottom Audio Studio Panel -->
+      <footer class="audio-bar">
+        <div class="audio-group">
+          <span class="section-label" style="color: var(--text-muted)">Volume</span>
+          <input id="volumeSlider" type="range" min="0" max="150" value="135" />
+          <span id="volumePct" class="vol-pct">135%</span>
+          <button id="muteBtn" class="btn btn-sm" type="button">🔊 Mute</button>
+        </div>
+
+        <div class="audio-group">
+          <button id="testSoundBtn" class="btn btn-mint" type="button">▶ Test Drum Sound</button>
+          <span id="sampleStatusTxt" style="font-size: 0.85rem; font-weight: 700">
+            Loading Drum WAVs...
+          </span>
+        </div>
+
+        <div class="audio-group">
+          <div class="audio-meta">
+            <div id="audioStateTxt" class="audio-state-txt">Web Audio Initializing</div>
+            <div id="audioDevTxt" class="audio-dev-txt">Click anywhere or Start Playing to enable sound</div>
+          </div>
+          <button id="unlockAudioBtn" class="btn btn-sm btn-purple" type="button">Enable Audio</button>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Beginner Onboarding Modal -->
+    <div id="onboardingModal" class="modal-backdrop">
+      <div class="modal-box">
+        <div class="modal-title">Welcome to GestureDrum Vision Studio</div>
+        <div class="modal-sub">Follow these 5 simple steps to play drums in your browser:</div>
+        <div class="step-list">
+          <div class="step-item">
+            <span class="step-badge">📷 Step 1</span>
+            <div>
+              <div class="step-head">Connect your camera.</div>
+              <div class="step-desc">Allow webcam access when your browser asks.</div>
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-badge">🙌 Step 2</span>
+            <div>
+              <div class="step-head">Position your hands in front of the camera.</div>
+              <div class="step-desc">Keep 1 or 2 hands comfortably visible above your lap.</div>
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-badge">✨ Step 3</span>
+            <div>
+              <div class="step-head">Wait until hand tracking is detected.</div>
+              <div class="step-desc">Cyan (Left) and Green (Right) rings lock onto your hands.</div>
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-badge">🥁 Step 4</span>
+            <div>
+              <div class="step-head">Move your hand to trigger drum gestures.</div>
+              <div class="step-desc">Strike downward cleanly inside any virtual drum or cymbal.</div>
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-badge">🎵 Step 5</span>
+            <div>
+              <div class="step-head">Enjoy playing your virtual drum kit.</div>
+              <div class="step-desc">Drag pads anytime with Edit Pads, or tune sensitivity in Settings.</div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="startPlayingBtn" class="btn btn-mint" type="button">Start Playing ▶</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal-backdrop hidden">
+      <div class="modal-box" style="max-width: 440px">
+        <div class="modal-title">Studio Sensitivity &amp; Layout</div>
+        <div class="modal-sub">Adjust how light or fast your hand strikes trigger sounds.</div>
+        <div class="setting-row">
+          <label>
+            <span>Strike Sensitivity (Lower = lighter hits)</span>
+            <span id="spdValLbl">0.27</span>
+          </label>
+          <input id="spdSlider" type="range" min="0.12" max="0.80" step="0.02" value="0.27" />
+        </div>
+        <div class="setting-row">
+          <label>
+            <span>Virtual Drum Pad Size</span>
+            <span id="scaleValLbl">1.00x</span>
+          </label>
+          <input id="scaleSlider" type="range" min="0.70" max="1.35" step="0.05" value="1.00" />
+        </div>
+        <div id="settingsMsg" style="font-size: 0.82rem; color: var(--accent-mint); min-height: 18px"></div>
+        <div class="modal-footer">
+          <button id="resetSettingsBtn" class="btn btn-sm" type="button">Reset Defaults</button>
+          <button id="saveSettingsBtn" class="btn btn-mint" type="button">Save Settings</button>
+          <button id="closeSettingsBtn" class="btn" type="button">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./js/visionApp.js"></script>
+  </body>
+</html>
