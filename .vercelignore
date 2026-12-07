@@ -1,0 +1,16 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+data/
+ml/
+models/
+src/
+tests/
+tools/
+audio_engine/
+config/
+main.py
+requirements.txt
+*.md
+!web/README.md
