@@ -48,6 +48,19 @@ function oneEuroAlpha(dt, cutoffHz) {
   return clamp(dt / (dt + tau), 0.01, 1.0);
 }
 
+export const DEFAULT_CONFIG_FALLBACK = {
+  active_preset: "right_handed",
+  zones: [
+    { id: "crash_cymbal", instrument: "Crash Cymbal", midi_note: 49, x: 0.16, y: 0.28, width: 0.2, height: 0.22, assigned_hand: null, enabled: true },
+    { id: "high_tom", instrument: "High Tom", midi_note: 50, x: 0.39, y: 0.3, width: 0.18, height: 0.2, assigned_hand: null, enabled: true },
+    { id: "low_tom", instrument: "Floor Tom", midi_note: 43, x: 0.61, y: 0.3, width: 0.18, height: 0.2, assigned_hand: null, enabled: true },
+    { id: "ride_cymbal", instrument: "Ride Cymbal", midi_note: 51, x: 0.84, y: 0.28, width: 0.2, height: 0.22, assigned_hand: null, enabled: true },
+    { id: "hi_hat", instrument: "Hi-Hat", midi_note: 42, x: 0.22, y: 0.6, width: 0.22, height: 0.22, assigned_hand: null, enabled: true },
+    { id: "snare", instrument: "Snare", midi_note: 38, x: 0.5, y: 0.6, width: 0.24, height: 0.22, assigned_hand: null, enabled: true },
+    { id: "kick", instrument: "Kick", midi_note: 36, x: 0.78, y: 0.6, width: 0.22, height: 0.22, assigned_hand: null, enabled: true },
+  ],
+};
+
 export class DrumZoneManager {
   constructor(initialConfig = null, zoneScale = 1.0) {
     this.zoneScale = zoneScale;
@@ -64,12 +77,17 @@ export class DrumZoneManager {
 
   static async loadDefault(url = "./assets/config/drum_mapping.json") {
     const manager = new DrumZoneManager();
-    const resp = await fetch(url);
-    if (!resp.ok) {
-      throw new Error(`Failed to load ${url} (HTTP ${resp.status})`);
+    try {
+      const resp = await fetch(url);
+      if (!resp.ok) {
+        throw new Error(`HTTP ${resp.status}`);
+      }
+      const baseData = await resp.json();
+      manager.loadFromObject(baseData);
+    } catch (err) {
+      console.warn(`Using built-in drum layout fallback (${err?.message || err}).`);
+      manager.loadFromObject(DEFAULT_CONFIG_FALLBACK);
     }
-    const baseData = await resp.json();
-    manager.loadFromObject(baseData);
 
     try {
       const savedRaw = localStorage.getItem(LAYOUT_STORAGE_KEY);
