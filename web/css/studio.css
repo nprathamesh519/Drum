@@ -28,6 +28,7 @@
 html,
 body {
   height: 100%;
+  max-width: 100%;
   background: radial-gradient(circle at 20% 10%, #161f3a 0%, var(--bg-root) 55%, #070a12 100%);
   color: var(--text-primary);
   font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -36,10 +37,14 @@ body {
 
 .studio-shell {
   min-height: 100vh;
+  width: 100%;
+  max-width: 100%;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto 1fr auto;
   gap: 10px;
   padding: 10px 14px;
+  overflow-x: hidden;
 }
 
 /* Top Navigation Bar */
@@ -53,6 +58,8 @@ body {
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
 }
 
@@ -85,6 +92,8 @@ body {
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .status-pill {
@@ -97,6 +106,7 @@ body {
   padding: 5px 12px;
   font-size: 0.8rem;
   font-weight: 600;
+  max-width: 100%;
 }
 
 .led {
@@ -189,6 +199,7 @@ body {
   grid-template-columns: minmax(0, 1fr) 310px;
   gap: 12px;
   min-height: 0;
+  min-width: 0;
 }
 
 .stage-col {
@@ -196,12 +207,14 @@ body {
   flex-direction: column;
   gap: 10px;
   min-height: 0;
+  min-width: 0;
 }
 
 .stage-card {
   position: relative;
   flex: 1;
   min-height: 360px;
+  min-width: 0;
   background: var(--bg-stage);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -246,6 +259,8 @@ body {
   align-items: center;
   justify-content: center;
   min-height: 280px;
+  min-width: 0;
+  overflow: hidden;
   background: #0a0f1d;
 }
 
@@ -301,6 +316,8 @@ body {
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 8px 12px 10px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .kit-strip-hdr {
@@ -375,6 +392,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 9px;
+  min-width: 0;
 }
 
 .fb-card {
@@ -499,6 +517,8 @@ body {
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .audio-group {
@@ -506,6 +526,8 @@ body {
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
 }
 
 input[type="range"] {
@@ -544,7 +566,7 @@ input[type="range"] {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: 12px;
   z-index: 30;
 }
 
@@ -554,7 +576,10 @@ input[type="range"] {
 
 .modal-box {
   width: 100%;
-  max-width: 560px;
+  max-width: min(560px, 100%);
+  max-height: 92vh;
+  max-height: 92dvh;
+  overflow-y: auto;
   background: #141c30;
   border: 2px solid var(--accent-purple);
   border-radius: 16px;
@@ -635,9 +660,196 @@ input[type="range"] {
 /* Responsive Breakpoints */
 @media (max-width: 1024px) {
   .workspace {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stage-card {
+    flex: none;
+    min-height: 0;
+  }
+  .canvas-wrap {
+    flex: none;
+    min-height: 0;
+    width: 100%;
+  }
+  #stageCanvas {
+    width: 100%;
+    height: auto;
+    max-height: 58vh;
   }
   .kit-pads-grid {
-    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+  }
+  .feedback-panel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .feedback-panel > .section-label {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .studio-shell {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .top-nav {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .brand-logo {
+    width: 32px;
+    height: 32px;
+  }
+
+  .brand-title {
+    font-size: 0.96rem;
+  }
+
+  .brand-sub {
+    font-size: 0.69rem;
+  }
+
+  .status-pills {
+    width: 100%;
+    gap: 5px;
+  }
+
+  .status-pill {
+    font-size: 0.71rem;
+    padding: 4px 8px;
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .nav-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .nav-actions .btn {
+    padding: 7px 6px;
+    font-size: 0.76rem;
+    text-align: center;
+  }
+
+  .stage-card {
+    min-height: 0;
+  }
+
+  .canvas-wrap {
+    min-height: 0;
+  }
+
+  .stage-banner {
+    font-size: 0.72rem;
+    padding: 5px 10px;
+    bottom: 8px;
+  }
+  .stage-banner.center-mode {
+    padding: 10px 14px;
+  }
+
+  .layout-toolbar {
+    padding: 7px 9px;
+    gap: 6px;
+  }
+
+  .layout-hint {
+    width: 100%;
+    font-size: 0.74rem;
+  }
+
+  .layout-btn-group {
+    width: 100%;
+    gap: 5px;
+  }
+
+  .layout-btn-group .btn-sm {
+    flex: 1 1 auto;
+    padding: 5px 7px;
+    font-size: 0.72rem;
+    text-align: center;
+  }
+
+  .kit-strip-card {
+    padding: 8px 10px;
+  }
+
+  .kit-strip-hdr .muted-hint {
+    display: none;
+  }
+
+  .kit-pads-grid {
+    display: flex;
+    overflow-x: auto;
+    gap: 8px;
+    padding-bottom: 4px;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .kit-pad {
+    flex: 0 0 82px;
+    scroll-snap-align: start;
+    padding: 7px 5px;
+  }
+
+  .feedback-panel {
+    grid-template-columns: 1fr;
+    padding: 10px;
+  }
+
+  .audio-bar {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .audio-group {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  #volumeSlider {
+    flex: 1;
+    min-width: 100px;
+  }
+
+  .audio-meta {
+    text-align: left;
+    flex: 1;
+  }
+
+  .modal-box {
+    padding: 14px 12px;
+    border-radius: 13px;
+  }
+
+  .modal-title {
+    font-size: 1.02rem;
+  }
+
+  .step-item {
+    gap: 8px;
+    padding: 7px 9px;
+  }
+
+  .step-badge {
+    min-width: 62px;
+    font-size: 0.74rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .brand-sub {
+    display: none;
+  }
+  .status-pill {
+    font-size: 0.68rem;
   }
 }

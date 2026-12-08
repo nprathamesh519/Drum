@@ -124,17 +124,24 @@ class GestureDrumWebApp {
     this._buildKitStrip();
     this._syncSettingsUi();
 
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("view") === "dashboard") {
+      this.dom.onboardingModal.classList.add("hidden");
+    } else if (params.get("view") === "edit") {
+      this.dom.onboardingModal.classList.add("hidden");
+      this._setEditMode(true);
+    }
+
     this.zoneMapper = await DrumZoneManager.loadDefault("./assets/config/drum_mapping.json");
     this.zoneMapper.zoneScale = this.settings.zoneScale;
     this.strikeDetector = new WebStrikeDetector(this.zoneMapper, {
       strikeSpeedThreshold: this.settings.strikeSpeedThreshold,
     });
 
-    await this.audio.preloadSamples();
-    this._refreshAudioUi();
-
-    await this._initHandLandmarker();
+    // Start rendering stage pads immediately; preload audio & MediaPipe in parallel.
     this._loop();
+    this.audio.preloadSamples().then(() => this._refreshAudioUi());
+    this._initHandLandmarker();
   }
 
   _buildKitStrip() {
@@ -692,32 +699,34 @@ class GestureDrumWebApp {
         if (isSwap && this.dragZoneId) {
           const dZone = this.zoneMapper.getZoneById(this.dragZoneId);
           const badge = `DROP TO SWAP: ${dZone?.instrument || ""} <-> ${z.instrument}`;
-          ctx.font = "bold 12px Segoe UI, sans-serif";
-          const tw = ctx.measureText(badge).width + 18;
+          ctx.font = `bold ${Math.max(10, Math.round(Math.min(w, h) * 0.019))}px Segoe UI, sans-serif`;
+          const tw = Math.min(w - 12, ctx.measureText(badge).width + 18);
+          const bx = Math.max(tw / 2 + 6, Math.min(w - tw / 2 - 6, cx));
           const by = Math.max(18, yMin * h - 14);
           ctx.fillStyle = "rgba(16, 41, 34, 0.92)";
-          ctx.fillRect(cx - tw / 2, by - 12, tw, 22);
+          ctx.fillRect(bx - tw / 2, by - 12, tw, 22);
           ctx.strokeStyle = "#2EE59D";
           ctx.lineWidth = 1;
-          ctx.strokeRect(cx - tw / 2, by - 12, tw, 22);
+          ctx.strokeRect(bx - tw / 2, by - 12, tw, 22);
           ctx.fillStyle = "#2EE59D";
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
-          ctx.fillText(badge, cx, by - 1);
+          ctx.fillText(badge, bx, by - 1, tw - 10);
         } else if (isDrag && !this.swapTargetId) {
           const badge = `MOVING: ${z.instrument}`;
-          ctx.font = "bold 12px Segoe UI, sans-serif";
-          const tw = ctx.measureText(badge).width + 18;
+          ctx.font = `bold ${Math.max(10, Math.round(Math.min(w, h) * 0.019))}px Segoe UI, sans-serif`;
+          const tw = Math.min(w - 12, ctx.measureText(badge).width + 18);
+          const bx = Math.max(tw / 2 + 6, Math.min(w - tw / 2 - 6, cx));
           const by = Math.max(18, yMin * h - 14);
           ctx.fillStyle = "rgba(38, 30, 14, 0.92)";
-          ctx.fillRect(cx - tw / 2, by - 12, tw, 22);
+          ctx.fillRect(bx - tw / 2, by - 12, tw, 22);
           ctx.strokeStyle = "#FFC857";
           ctx.lineWidth = 1;
-          ctx.strokeRect(cx - tw / 2, by - 12, tw, 22);
+          ctx.strokeRect(bx - tw / 2, by - 12, tw, 22);
           ctx.fillStyle = "#FFC857";
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
-          ctx.fillText(badge, cx, by - 1);
+          ctx.fillText(badge, bx, by - 1, tw - 10);
         }
       }
 
